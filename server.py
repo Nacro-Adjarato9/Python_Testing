@@ -72,7 +72,7 @@ clubs = loadClubs()
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html', clubs=clubs)
 
 @app.route('/showSummary', methods=['POST'])
 def showSummary():
@@ -128,7 +128,11 @@ def purchasePlaces():
     return render_template('welcome.html', club=club, competitions=competitions)
 
 
-# TODO: Add route for points display
+
+# Route publique pour afficher le tableau des points des clubs
+@app.route('/points')
+def points_table():
+    return render_template('points_table.html', clubs=clubs)
 
 
 @app.route('/logout')
