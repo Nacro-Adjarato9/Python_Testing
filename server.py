@@ -102,8 +102,29 @@ def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
     placesRequired = int(request.form['places'])
-    competition['numberOfPlaces'] = int(competition['numberOfPlaces'])-placesRequired
-    flash('Great-booking complete!')
+    # Vérifier que le club a assez de points
+    if placesRequired > club['points']:
+        flash("Erreur : le club n'a pas assez de points pour réserver autant de places.")
+        return render_template('welcome.html', club=club, competitions=competitions)
+    # Vérifier que la compétition a assez de places
+    if placesRequired > competition['numberOfPlaces']:
+        flash("Erreur : pas assez de places disponibles dans cette compétition.")
+        return render_template('welcome.html', club=club, competitions=competitions)
+    # Limite de 12 places par club pour une compétition
+    club_name = club['name']
+    if 'reservations' not in competition:
+        competition['reservations'] = {}
+    if club_name not in competition['reservations']:
+        competition['reservations'][club_name] = 0
+    total_after_request = competition['reservations'][club_name] + placesRequired
+    if total_after_request > 12:
+        flash("Erreur : un club ne peut pas réserver plus de 12 places pour cette compétition.")
+        return render_template('welcome.html', club=club, competitions=competitions)
+    # Mise à jour des données
+    competition['reservations'][club_name] = total_after_request
+    competition['numberOfPlaces'] -= placesRequired
+    club['points'] -= placesRequired
+    flash(f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club.")
     return render_template('welcome.html', club=club, competitions=competitions)
 
 
