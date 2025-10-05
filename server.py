@@ -5,13 +5,63 @@ from flask import Flask,render_template,request,redirect,flash,url_for
 def loadClubs():
     with open('clubs.json') as c:
          listOfClubs = json.load(c)['clubs']
+         for club in listOfClubs:
+             club ['points']= int(club ['points'])
          return listOfClubs
 
 
 def loadCompetitions():
     with open('competitions.json') as comps:
          listOfCompetitions = json.load(comps)['competitions']
+         for competition in listOfCompetitions:
+             # convertir numberplaces en entier
+             competition['numberofPlaces'] = int(competition['numberOfPlaces'])
+             if 'reservations' not in competition:
+                 competition['reservations']={}
          return listOfCompetitions
+
+app = Flask(__name__)
+app.secret_key = 'something_special'
+
+@app.route('/reserve', methods=['POST'])
+def reserve():
+    club_email = request.form['email']
+    comp_name = request.form['competition']
+    requested_places = int(request.form['places'])
+
+    # Trouver le club et la compétition
+    club = next((c for c in clubs if c["email"] == club_email), None)
+    competition = next((c for c in competitions if c["name"] == comp_name), None)
+
+    if club is None or competition is None:
+        flash("Erreur : club ou compétition invalide")
+        return redirect(url_for('index'))
+
+    # Vérifier que la demande ne dépasse pas les places disponibles
+    if requested_places > competition["numberOfPlaces"]:
+        flash("Erreur : pas assez de places disponibles dans cette compétition")
+        return redirect(url_for('showSummary'))
+
+    # Vérifier et initialiser les réservations pour ce club
+    club_name = club["name"]
+    if club_name not in competition["reservations"]:
+        competition["reservations"][club_name] = 0
+
+    total_after_request = competition["reservations"][club_name] + requested_places
+
+    # Limite de 12 places par club
+    if total_after_request > 12:
+        flash("Erreur : un club ne peut pas réserver plus de 12 places pour cette compétition")
+        return redirect(url_for('showSummary'))
+
+    # Mise à jour des données
+    competition["reservations"][club_name] = total_after_request
+    competition["numberOfPlaces"] -= requested_places
+    club['points'] -= requested_places  # déduire les points utilisés
+
+
+    flash(f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées.")
+    return redirect(url_for('showSummary'))
 
 
 app = Flask(__name__)
@@ -24,11 +74,16 @@ clubs = loadClubs()
 def index():
     return render_template('index.html')
 
-@app.route('/showSummary',methods=['POST'])
+@app.route('/showSummary', methods=['POST'])
 def showSummary():
-    club = [club for club in clubs if club['email'] == request.form['email']][0]
-    return render_template('welcome.html',club=club,competitions=competitions)
+    email = request.form['email']
+    club = next((club for club in clubs if club['email'] == email), None)  # retourne None si pas trouvé
 
+    if club is None:
+        flash("Identifiant incorrecte")  # message temporaire
+        return redirect(url_for('index'))  # redirection vers la page de login (par ex. index.html)
+
+    return render_template('welcome.html', club=club, competitions=competitions)
 
 @app.route('/book/<competition>/<club>')
 def book(competition,club):
@@ -39,6 +94,7 @@ def book(competition,club):
     else:
         flash("Something went wrong-please try again")
         return render_template('welcome.html', club=club, competitions=competitions)
+    
 
 
 @app.route('/purchasePlaces',methods=['POST'])
@@ -57,3 +113,7 @@ def purchasePlaces():
 @app.route('/logout')
 def logout():
     return redirect(url_for('index'))
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
