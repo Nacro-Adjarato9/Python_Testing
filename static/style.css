@@ -1,0 +1,139 @@
+
+body {
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: linear-gradient(120deg, #f8fafc 60%, #e0e7ff 100%);
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	animation: gradientBG 8s ease-in-out infinite alternate;
+}
+
+@keyframes gradientBG {
+	0% { background: linear-gradient(120deg, #f8fafc 60%, #e0e7ff 100%); }
+	100% { background: linear-gradient(120deg, #e0e7ff 60%, #f8fafc 100%); }
+}
+
+h1 {
+	color: #6366f1;
+	text-align: center;
+	margin-top: 40px;
+	font-size: 2.7em;
+	letter-spacing: 2px;
+	text-shadow: 0 2px 8px #6366f133, 0 1px 0 #fff;
+	font-weight: 700;
+}
+
+p {
+	text-align: center;
+	font-size: 1.15em;
+	margin-bottom: 10px;
+	color: #374151;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 20px;
+	background: #fff;
+	padding: 20px 30px;
+	border-radius: 12px;
+	box-shadow: 0 2px 12px #6366f133;
+	width: 340px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+label {
+	font-weight: 500;
+	color: #6366f1;
+	margin-bottom: 6px;
+}
+
+input[type="email"] {
+	padding: 10px;
+	border-radius: 7px;
+	border: 1px solid #a5b4fc;
+	margin-bottom: 14px;
+	width: 250px;
+	font-size: 1em;
+	transition: border 0.2s;
+}
+input[type="email"]:focus {
+	border: 1.5px solid #6366f1;
+	outline: none;
+}
+
+button {
+	background: linear-gradient(90deg, #6366f1 60%, #4338ca 100%);
+	color: white;
+	border: none;
+	border-radius: 7px;
+	padding: 12px 24px;
+	font-size: 1.1em;
+	cursor: pointer;
+	font-weight: 600;
+	box-shadow: 0 2px 8px #6366f133;
+	transition: background 0.2s, transform 0.2s;
+}
+button:hover {
+	background: linear-gradient(90deg, #4338ca 60%, #6366f1 100%);
+	transform: scale(1.05);
+}
+
+hr {
+	margin: 40px 0 20px 0;
+	border: none;
+	border-top: 2px solid #6366f1;
+}
+
+h2 {
+	text-align: center;
+	color: #6366f1;
+	margin-bottom: 20px;
+	font-size: 2em;
+	font-weight: 600;
+}
+
+table {
+	margin: 0 auto;
+	border-collapse: collapse;
+	width: 65%;
+	background: white;
+	box-shadow: 0 2px 12px #6366f133;
+	border-radius: 14px;
+	overflow: hidden;
+}
+th, td {
+	padding: 14px 22px;
+	text-align: center;
+	font-size: 1.08em;
+}
+th {
+	background: linear-gradient(90deg, #6366f1 60%, #4338ca 100%);
+	color: white;
+	font-weight: 600;
+	border-bottom: 2px solid #e0e7ff;
+}
+tr:nth-child(even) {
+	background-color: #f3f4f6;
+}
+tr:hover {
+	background-color: #e0e7ff;
+	transition: background 0.2s;
+}
+table, th, td {
+	border: none;
+}
+
+ul {
+	list-style: none;
+	padding: 0;
+	text-align: center;
+}
+li {
+	color: #ef4444;
+	font-weight: bold;
+	font-size: 1.08em;
+	margin-bottom: 4px;
+}
