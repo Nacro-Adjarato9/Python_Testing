@@ -8,8 +8,63 @@
         },
         {
             "name": "Fall Classic",
-            "date": "2025-10-22 13:30:00",
+            "date": "2025-12-22 13:30:00",
             "numberOfPlaces": 30
+        },
+        {
+            "name": "Winter Cup",
+            "date": "2026-11-15 09:00:00",
+            "numberOfPlaces": 20
+        },
+        {
+            "name": "Summer Slam",
+            "date": "2026-08-01 15:00:00",
+            "numberOfPlaces": 40
+        },       
+        {
+            "name": "Autumn Open",
+            "date": "2025-09-10 11:00:00",
+            "numberOfPlaces": 35
+        },
+        {
+            "name": "Championship Challenge",
+            "date": "2025-12-05 14:00:00",
+            "numberOfPlaces": 50
+        },      
+        {
+            "name": "New Year Bash",
+            "date": "2025-01-01 20:00:00",
+            "numberOfPlaces": 45
+        },
+        {
+            "name": "City Tournament",
+            "date": "2026-03-15 10:30:00",
+            "numberOfPlaces": 28
+        },
+        {
+            "name": "Regional Rumble",
+            "date": "2025-12-20 16:00:00",
+            "numberOfPlaces": 32
+        },
+        {
+            "name": "National Finals",
+            "date": "2025-10-25 12:00:00",
+            "numberOfPlaces": 60
+        },
+        {
+            "name": "International Invitational",
+            "date": "2025-10-30 18:00:00",
+            "numberOfPlaces": 70
+        },
+        {
+            "name": "Pro League",
+            "date": "2026-05-10 14:30:00",
+            "numberOfPlaces": 55
+        },
+        {
+            "name": "Elite Series",
+            "date": "2026-09-05 09:30:00",
+            "numberOfPlaces": 65
         }
     ]
 }

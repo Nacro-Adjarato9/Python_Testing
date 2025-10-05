@@ -1,3 +1,6 @@
+def saveCompetitions(competitions):
+    with open('competitions.json', 'w', encoding='utf-8') as f:
+        json.dump({'competitions': competitions}, f, ensure_ascii=False, indent=4)
 import json
 from flask import Flask,render_template,request,redirect,flash,url_for
 
@@ -54,10 +57,12 @@ def reserve():
         flash("Erreur : un club ne peut pas réserver plus de 12 places pour cette compétition")
         return redirect(url_for('showSummary'))
 
+
     # Mise à jour des données
     competition["reservations"][club_name] = total_after_request
     competition["numberOfPlaces"] -= requested_places
     club['points'] -= requested_places  # déduire les points utilisés
+    saveCompetitions(competitions)
 
 
     flash(f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées.")
@@ -124,6 +129,7 @@ def purchasePlaces():
     competition['reservations'][club_name] = total_after_request
     competition['numberOfPlaces'] -= placesRequired
     club['points'] -= placesRequired
+    saveCompetitions(competitions)
     flash(f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club.")
     return render_template('welcome.html', club=club, competitions=competitions)
 
