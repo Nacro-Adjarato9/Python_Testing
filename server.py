@@ -28,6 +28,7 @@ app.secret_key = 'something_special'
 
 @app.route('/reserve', methods=['POST'])
 def reserve():
+    clubs = loadClubs()
     club_email = request.form['email']
     comp_name = request.form['competition']
     requested_places = int(request.form['places'])
@@ -73,14 +74,16 @@ app = Flask(__name__)
 app.secret_key = 'something_special'
 
 competitions = loadCompetitions()
-clubs = loadClubs()
+
 
 @app.route('/')
 def index():
+    clubs = loadClubs()
     return render_template('index.html', clubs=clubs)
 
 @app.route('/showSummary', methods=['POST'])
 def showSummary():
+    clubs = loadClubs()
     email = request.form['email']
     club = next((club for club in clubs if club['email'] == email), None)  # retourne None si pas trouvé
 
@@ -92,6 +95,7 @@ def showSummary():
 
 @app.route('/book/<competition>/<club>')
 def book(competition,club):
+    clubs = loadClubs()
     foundClub = [c for c in clubs if c['name'] == club][0]
     foundCompetition = [c for c in competitions if c['name'] == competition][0]
     if foundClub and foundCompetition:
@@ -104,6 +108,7 @@ def book(competition,club):
 
 @app.route('/purchasePlaces',methods=['POST'])
 def purchasePlaces():
+    clubs = loadClubs()
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
     placesRequired = int(request.form['places'])
@@ -143,6 +148,7 @@ def purchasePlaces():
 # Route publique pour afficher le tableau des points des clubs
 @app.route('/points')
 def points_table():
+    clubs = loadClubs()
     return render_template('points_table.html', clubs=clubs)
 
 

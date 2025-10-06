@@ -12,5 +12,40 @@
     {   "name":"She Lifts",
         "email": "kate@shelifts.co.uk",
         "points":"12"
+    },
+    {
+        "name":"paradise",
+        "email": "para@paradise.com",
+        "points":"0"
+    },
+    {
+        "name":"Fitness Club",
+        "email": "fitn@fitnessclub.ty",
+        "points":"8"
+    },
+    {
+        "name":"Power House",
+        "email": "powerr@house.com",
+        "points":"20"
+    },
+    {
+        "name":"Muscle Factory",
+        "email": "action@musclefactoy.com",
+        "points":"15"
+    },
+    {
+        "name":"Gym Heroes",
+        "email": "honey@heroes.co",
+        "points":"10"
+    },
+    {
+        "name":"The Champions",
+        "email": "champi@thechampions.com",
+        "points":"18"
+    },
+    {
+        "name":"Elite Fitness",
+        "email": "elifit@elitefitness.com",
+        "points":"25"
     }
 ]}
