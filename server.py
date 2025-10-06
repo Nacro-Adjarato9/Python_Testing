@@ -137,7 +137,21 @@ def purchasePlaces():
     saveCompetitions(competitions)
     competitions_reservees = [c['name'] for c in competitions if 'reservations' in c and club_name in c['reservations'] and c['reservations'][club_name] > 0]
     if competitions_reservees:
-        msg = f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club. Compétitions déjà réservées : {', '.join(competitions_reservees)}."
+        # Affichage sous forme de matrice HTML avec 4 colonnes
+        msg = f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club.<br>Compétitions déjà réservées :<br>"
+        msg += "<table style='margin-top:8px; border-collapse:collapse;'><tbody>"
+        n_col = 4
+        for i in range(0, len(competitions_reservees), n_col):
+            msg += "<tr>"
+            for j in range(n_col):
+                idx = i + j
+                if idx < len(competitions_reservees):
+                    nom = competitions_reservees[idx]
+                    msg += f"<td style='background:#e0e7ff; color:#4338ca; border-radius:8px; padding:8px 16px; margin:6px; font-weight:600; box-shadow:0 2px 8px #6366f133; text-align:center; border:1px solid #c7d2fe;'>" + nom + "</td>"
+                else:
+                    msg += "<td style='background:none; border:none;'></td>"
+            msg += "</tr>"
+        msg += "</tbody></table>"
     else:
         msg = f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club."
     flash(msg)

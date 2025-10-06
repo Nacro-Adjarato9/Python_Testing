@@ -4,59 +4,173 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Summary | GUDLFT Registration</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-        <!-- Police moderne Google Fonts -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-        <style>
-            body, h2, h3, a, ul, li, div {
-                font-family: 'Montserrat', Arial, sans-serif;
-            }
-            body {
-                min-height: 100vh;
-                margin: 0;
-                background: #f8fafc;
-            }
-            .welcome-fullpage {
-                min-height: 100vh;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-            }
-        </style>
+    <!-- Police moderne Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(120deg, #6366f1 0%, #f8fafc 100%);
+            animation: gradientBG 8s ease-in-out infinite alternate;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        .welcome-fullpage {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .welcome-header {
+            background: linear-gradient(90deg, #6366f1 60%, #4338ca 100%);
+            color: white;
+            border-radius: 18px;
+            padding: 28px 0 18px 0;
+            margin: 30px auto 18px auto;
+            width: 60%;
+            box-shadow: 0 4px 18px #6366f133;
+            text-align: center;
+        }
+        .welcome-header h2 {
+            margin-bottom: 8px;
+            font-size: 2.2em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .welcome-header a {
+            color: #f59e42;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.2s;
+        }
+        .welcome-header a:hover {
+            color: #ef4444;
+        }
+        .welcome-messages ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto 10px auto;
+            text-align: center;
+        }
+        .welcome-messages li {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 6px;
+            background: #fee2e2;
+            border-radius: 8px;
+            padding: 6px 0;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .welcome-points {
+            margin: 18px 0;
+            font-size: 1.15em;
+            color: #6366f1;
+            font-weight: 500;
+            background: #e0e7ff;
+            border-radius: 10px;
+            padding: 8px 18px;
+            box-shadow: 0 2px 8px #6366f133;
+            display: inline-block;
+        }
+        .welcome-title {
+            color: #4338ca;
+            margin-bottom: 18px;
+            font-size: 1.4em;
+            font-weight: 600;
+            text-align: center;
+        }
+        .welcome-comps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+            width: 90%;
+        }
+        .welcome-comps li {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px #6366f133;
+            padding: 18px 22px;
+            margin-bottom: 0;
+            list-style: none;
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .welcome-comps li .fa-trophy {
+            color: #f59e42;
+            font-size: 1.5em;
+            position: absolute;
+            top: 18px;
+            right: 18px;
+        }
+        .welcome-comps span {
+            font-weight: 600;
+            color: #6366f1;
+            font-size: 1.1em;
+        }
+        .welcome-comps a {
+            color: #10b981;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+            margin-top: 8px;
+        }
+        .welcome-comps a:hover {
+            color: #4338ca;
+        }
+        .welcome-comps .comp-date, .welcome-comps .comp-places {
+            color: #374151;
+            font-size: 0.98em;
+            margin-top: 2px;
+        }
+    </style>
 </head>
 <body>
 
     <div class="welcome-fullpage">
-        <div style="text-align:center;">
-            <h2 style="color:#6366f1; font-size:2em; margin-bottom:8px;">Bienvenue, {{club['email']}}</h2>
-            <a href="{{url_for('logout')}}" style="color:#ef4444; font-weight:600; text-decoration:none;">Déconnexion</a>
+        <div class="welcome-header">
+            <h2>Bienvenue, {{club['email']}}</h2>
+            <a href="{{url_for('logout')}}">Déconnexion</a>
         </div>
-        <div style="text-align:center; margin-top:20px;">
+        <div class="welcome-messages">
             {% with messages = get_flashed_messages()%}
                 {% if messages %}
-                    <ul style="list-style:none; padding:0;">
+                    <ul>
                     {% for message in messages %}
-                        <li style="color:#ef4444; font-weight:bold; font-size:1.1em; margin-bottom:6px;">{{message}}</li>
+                        <li>{{message|safe}}</li>
                     {% endfor %}
                     </ul>
                 {% endif %}
             {% endwith %}
-            <div style="margin:18px 0; font-size:1.15em; color:#6366f1; font-weight:500;">Points disponibles : {{club['points']}}</div>
-            <h3 style="color:#4338ca; margin-bottom:12px;">Compétitions :</h3>
-            <ul style="display:inline-block; text-align:left; margin-bottom:30px;">
-                {% for comp in competitions%}
-                <li style="margin-bottom:12px;">
-                    <span style="font-weight:600; color:#6366f1;">{{comp['name']}}</span><br />
-                    <span style="color:#374151;">Date : {{comp['date']}}</span><br />
-                    <span style="color:#374151;">Places disponibles : {{comp['numberOfPlaces']}}</span>
-                    {%if comp['numberOfPlaces']|int >0%}
-                    <br><a href="{{ url_for('book',competition=comp['name'],club=club['name']) }}" style="color:#10b981; font-weight:600; text-decoration:none;">Réserver</a>
-                    {%endif%}
-                </li>
-                <hr style="border:none; border-top:1px solid #e0e7ff; margin:8px 0;" />
-                {% endfor %}
-            </ul>
         </div>
+        <div class="welcome-points">Points disponibles : {{club['points']}}</div>
+        <div class="welcome-title">Compétitions :</div>
+        <ul class="welcome-comps">
+            {% for comp in competitions%}
+            <li>
+                <i class="fa-solid fa-trophy"></i>
+                <span>{{comp['name']}}</span><br />
+                <span class="comp-date">Date : {{comp['date']}}</span><br />
+                <span class="comp-places">Places disponibles : {{comp['numberOfPlaces']}}</span>
+                {%if comp['numberOfPlaces']|int >0%}
+                <a href="{{ url_for('book',competition=comp['name'],club=club['name']) }}">Réserver</a>
+                {%endif%}
+            </li>
+            {% endfor %}
+        </ul>
     </div>
     
 

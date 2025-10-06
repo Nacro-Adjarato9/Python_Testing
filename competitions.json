@@ -4,7 +4,7 @@
             "name": "Spring Festival",
             "date": "2025-12-27 10:00:00",
             "numberOfPlaces": 23,
-            "numberofPlaces": 25,
+            "numberofPlaces": 23,
             "reservations": {
                 "Simply Lift": 2
             }
@@ -12,17 +12,17 @@
         {
             "name": "Fall Classic",
             "date": "2025-12-22 13:30:00",
-            "numberOfPlaces": 26,
+            "numberOfPlaces": 23,
             "numberofPlaces": 26,
             "reservations": {
-                "Simply Lift": 4
+                "Simply Lift": 7
             }
         },
         {
             "name": "Winter Cup",
             "date": "2026-11-15 09:00:00",
             "numberOfPlaces": 15,
-            "numberofPlaces": 20,
+            "numberofPlaces": 15,
             "reservations": {
                 "Simply Lift": 5
             }
