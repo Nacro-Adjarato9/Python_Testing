@@ -130,7 +130,12 @@ def purchasePlaces():
     competition['numberOfPlaces'] -= placesRequired
     club['points'] -= placesRequired
     saveCompetitions(competitions)
-    flash(f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club.")
+    competitions_reservees = [c['name'] for c in competitions if 'reservations' in c and club_name in c['reservations'] and c['reservations'][club_name] > 0]
+    if competitions_reservees:
+        msg = f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club. Compétitions déjà réservées : {', '.join(competitions_reservees)}."
+    else:
+        msg = f"Réservation réussie ! {club_name} a maintenant {competition['reservations'][club_name]} places réservées. Il reste {club['points']} points au club."
+    flash(msg)
     return render_template('welcome.html', club=club, competitions=competitions)
 
 

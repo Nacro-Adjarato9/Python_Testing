@@ -1,3 +1,4 @@
+
 // Animation athlétisme : silhouettes de coureurs qui traversent la page
 function createRunner(color, delay) {
 	const runner = document.createElement('div');
@@ -36,8 +37,6 @@ function createRunner(color, delay) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-	// ...existing code...
-
 	// Animation athlétisme : plusieurs coureurs traversent la page
 	const runnerColors = ['#10b981', '#6366f1', '#f59e42', '#ef4444', '#4338ca'];
 	for (let i = 0; i < 4; i++) {
@@ -53,9 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			}, i * 1200 + 800);
 		}
 	}, 12000);
-});
 
-document.addEventListener('DOMContentLoaded', function() {
 	// Animation du titre principal avec dégradé animé
 	const title = document.querySelector('h1');
 	if (title) {
@@ -68,6 +65,15 @@ document.addEventListener('DOMContentLoaded', function() {
 			toggle = !toggle;
 			title.style.background = toggle ? 'linear-gradient(90deg, #4338ca, #6366f1)' : 'linear-gradient(90deg, #6366f1, #4338ca)';
 		}, 1800);
+		// Message de bienvenue dynamique avec effet de couleur
+		setTimeout(() => {
+			title.textContent = "Bienvenue et bonne chance à tous les clubs !";
+			title.style.background = 'linear-gradient(90deg, #10b981, #6366f1)';
+			setTimeout(() => {
+				title.textContent = "Bienvenue sur le portail d'inscription GUDLFT !";
+				title.style.background = 'linear-gradient(90deg, #6366f1, #4338ca)';
+			}, 2500);
+		}, 2500);
 	}
 
 	// Apparition douce du tableau
@@ -103,39 +109,5 @@ document.addEventListener('DOMContentLoaded', function() {
 				btn.style.boxShadow = '0 2px 8px #6366f133';
 			}, 180);
 		});
-	}
-
-	// Message de bienvenue dynamique avec effet de couleur
-	if (title) {
-		setTimeout(() => {
-			title.textContent = "Bienvenue et bonne chance à tous les clubs !";
-			title.style.background = 'linear-gradient(90deg, #10b981, #6366f1)';
-			setTimeout(() => {
-				title.textContent = "Bienvenue sur le portail d'inscription GUDLFT !";
-				title.style.background = 'linear-gradient(90deg, #6366f1, #4338ca)';
-			}, 2500);
-		}, 2500);
-	}
-
-	// Animation du fond (bulles flottantes)
-	for (let i = 0; i < 12; i++) {
-		let bubble = document.createElement('div');
-		bubble.style.position = 'fixed';
-		bubble.style.borderRadius = '50%';
-		bubble.style.opacity = '0.18';
-		bubble.style.background = 'radial-gradient(circle, #6366f1 60%, #4338ca 100%)';
-		bubble.style.width = bubble.style.height = (30 + Math.random()*60) + 'px';
-		bubble.style.left = (Math.random()*95) + 'vw';
-		bubble.style.top = (Math.random()*90) + 'vh';
-		bubble.style.zIndex = '0';
-		document.body.appendChild(bubble);
-		let speed = 0.5 + Math.random()*1.5;
-		let dir = Math.random() > 0.5 ? 1 : -1;
-		setInterval(() => {
-			let top = parseFloat(bubble.style.top);
-			top += dir * speed;
-			if (top > 95 || top < 0) dir *= -1;
-			bubble.style.top = top + 'vh';
-		}, 60 + Math.random()*40);
 	}
 });

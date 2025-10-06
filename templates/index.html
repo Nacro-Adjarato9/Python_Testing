@@ -9,10 +9,10 @@
 
   <h1>Bienvenue sur le portail d'inscription GUDLFT !</h1>
   <p style="text-align:center; font-size:1.15em; margin-bottom:10px;">Veuillez entrer l'email du secrétaire pour continuer :</p>
-    <form action="showSummary" method="post">
+    <form action="showSummary" method="post" style="text-align:center;">
         <label for="email">Email:</label>
         <input type="email" name="email" id=""/>
-        <button type="submit">Enter</button>
+        <button type="submit">Entrer</button>
     </form>
     {% with messages = get_flashed_messages() %}
       {% if messages %}
@@ -25,8 +25,8 @@
     {% endwith %}
 
     <hr>
-    <h2>Tableau des points des clubs</h2>
-    <table border="1" cellpadding="5" style="margin-top:10px;">
+  <h2>Tableau des points des clubs</h2>
+  <table border="1" cellpadding="5" style="margin-top:10px;">
         <thead>
             <tr>
                 <th>Nom du club</th>

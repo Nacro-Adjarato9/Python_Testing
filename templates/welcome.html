@@ -4,34 +4,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Summary | GUDLFT Registration</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <!-- Police moderne Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+            body, h2, h3, a, ul, li, div {
+                font-family: 'Montserrat', Arial, sans-serif;
+            }
+            body {
+                min-height: 100vh;
+                margin: 0;
+                background: #f8fafc;
+            }
+            .welcome-fullpage {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+        </style>
 </head>
 <body>
-        <h2>Welcome, {{club['email']}} </h2><a href="{{url_for('logout')}}">Logout</a>
 
-    {% with messages = get_flashed_messages()%}
-    {% if messages %}
-        <ul>
-       {% for message in messages %}
-            <li>{{message}}</li>
-        {% endfor %}
-       </ul>
-    {% endif%}
-    Points available: {{club['points']}}
-    <h3>Competitions:</h3>
-    <ul>
-        {% for comp in competitions%}
-        <li>
-            {{comp['name']}}<br />
-            Date: {{comp['date']}}</br>
-            Number of Places: {{comp['numberOfPlaces']}}
-            {%if comp['numberOfPlaces']|int >0%}
-            <a href="{{ url_for('book',competition=comp['name'],club=club['name']) }}">Book Places</a>
-            {%endif%}
-        </li>
-        <hr />
-        {% endfor %}
-    </ul>
-    {%endwith%}
+    <div class="welcome-fullpage">
+        <div style="text-align:center;">
+            <h2 style="color:#6366f1; font-size:2em; margin-bottom:8px;">Bienvenue, {{club['email']}}</h2>
+            <a href="{{url_for('logout')}}" style="color:#ef4444; font-weight:600; text-decoration:none;">Déconnexion</a>
+        </div>
+        <div style="text-align:center; margin-top:20px;">
+            {% with messages = get_flashed_messages()%}
+                {% if messages %}
+                    <ul style="list-style:none; padding:0;">
+                    {% for message in messages %}
+                        <li style="color:#ef4444; font-weight:bold; font-size:1.1em; margin-bottom:6px;">{{message}}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+            <div style="margin:18px 0; font-size:1.15em; color:#6366f1; font-weight:500;">Points disponibles : {{club['points']}}</div>
+            <h3 style="color:#4338ca; margin-bottom:12px;">Compétitions :</h3>
+            <ul style="display:inline-block; text-align:left; margin-bottom:30px;">
+                {% for comp in competitions%}
+                <li style="margin-bottom:12px;">
+                    <span style="font-weight:600; color:#6366f1;">{{comp['name']}}</span><br />
+                    <span style="color:#374151;">Date : {{comp['date']}}</span><br />
+                    <span style="color:#374151;">Places disponibles : {{comp['numberOfPlaces']}}</span>
+                    {%if comp['numberOfPlaces']|int >0%}
+                    <br><a href="{{ url_for('book',competition=comp['name'],club=club['name']) }}" style="color:#10b981; font-weight:600; text-decoration:none;">Réserver</a>
+                    {%endif%}
+                </li>
+                <hr style="border:none; border-top:1px solid #e0e7ff; margin:8px 0;" />
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
     
 
 

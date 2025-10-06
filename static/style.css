@@ -1,3 +1,94 @@
+/* Bloc d'accueil stylisé */
+.welcome-header {
+	background: linear-gradient(90deg, #6366f1 60%, #4338ca 100%);
+	color: white;
+	border-radius: 14px;
+	padding: 24px 0 16px 0;
+	margin: 30px auto 18px auto;
+	width: 60%;
+	box-shadow: 0 2px 12px #6366f133;
+}
+
+.welcome-header h2 {
+	margin-bottom: 8px;
+	font-size: 2em;
+	font-weight: 700;
+	letter-spacing: 1px;
+}
+.welcome-header a {
+	color: #f59e42;
+	font-weight: 600;
+	text-decoration: none;
+	font-size: 1.1em;
+	transition: color 0.2s;
+}
+.welcome-header a:hover {
+	color: #ef4444;
+}
+
+/* Messages flashés */
+.welcome-messages ul {
+	list-style: none;
+	padding: 0;
+	margin: 0 auto 10px auto;
+	text-align: center;
+}
+.welcome-messages li {
+	color: #ef4444;
+	font-weight: bold;
+	font-size: 1.1em;
+	margin-bottom: 6px;
+	background: #fee2e2;
+	border-radius: 8px;
+	padding: 6px 0;
+	width: 60%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Points et titre compétitions */
+.welcome-points {
+	margin: 18px 0;
+	font-size: 1.15em;
+	color: #6366f1;
+	font-weight: 500;
+}
+.welcome-title {
+	color: #4338ca;
+	margin-bottom: 12px;
+	font-size: 1.3em;
+	font-weight: 600;
+}
+
+/* Liste des compétitions */
+.welcome-comps {
+	display: inline-block;
+	text-align: left;
+	margin-bottom: 30px;
+	background: #f8fafc;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px #6366f133;
+	padding: 18px 28px;
+}
+.welcome-comps li {
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #e0e7ff;
+}
+.welcome-comps span {
+	font-weight: 600;
+	color: #6366f1;
+}
+.welcome-comps a {
+	color: #10b981;
+	font-weight: 600;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+.welcome-comps a:hover {
+	color: #4338ca;
+}
+
 
 body {
 	font-family: 'Segoe UI', Arial, sans-serif;
