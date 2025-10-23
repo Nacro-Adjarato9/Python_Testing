@@ -2,102 +2,11 @@
     "competitions": [
         {
             "name": "Spring Festival",
-            "date": "2025-12-27 10:00:00",
-            "numberOfPlaces": 23,
-            "numberofPlaces": 23,
+            "date": "2025-11-22 11:41:01",
+            "numberOfPlaces": 22,
             "reservations": {
-                "Simply Lift": 2
+                "Simply Lift": 3
             }
-        },
-        {
-            "name": "Fall Classic",
-            "date": "2025-12-22 13:30:00",
-            "numberOfPlaces": 23,
-            "numberofPlaces": 26,
-            "reservations": {
-                "Simply Lift": 7
-            }
-        },
-        {
-            "name": "Winter Cup",
-            "date": "2026-11-15 09:00:00",
-            "numberOfPlaces": 15,
-            "numberofPlaces": 15,
-            "reservations": {
-                "Simply Lift": 5
-            }
-        },
-        {
-            "name": "Summer Slam",
-            "date": "2026-08-01 15:00:00",
-            "numberOfPlaces": 40,
-            "numberofPlaces": 40,
-            "reservations": {}
-        },
-        {
-            "name": "Autumn Open",
-            "date": "2025-09-10 11:00:00",
-            "numberOfPlaces": 35,
-            "numberofPlaces": 35,
-            "reservations": {}
-        },
-        {
-            "name": "Championship Challenge",
-            "date": "2025-12-05 14:00:00",
-            "numberOfPlaces": 50,
-            "numberofPlaces": 50,
-            "reservations": {}
-        },
-        {
-            "name": "New Year Bash",
-            "date": "2025-01-01 20:00:00",
-            "numberOfPlaces": 44,
-            "numberofPlaces": 44,
-            "reservations": {
-                "Simply Lift": 1
-            }
-        },
-        {
-            "name": "City Tournament",
-            "date": "2026-03-15 10:30:00",
-            "numberOfPlaces": 28,
-            "numberofPlaces": 28,
-            "reservations": {}
-        },
-        {
-            "name": "Regional Rumble",
-            "date": "2025-12-20 16:00:00",
-            "numberOfPlaces": 32,
-            "numberofPlaces": 32,
-            "reservations": {}
-        },
-        {
-            "name": "National Finals",
-            "date": "2025-10-25 12:00:00",
-            "numberOfPlaces": 60,
-            "numberofPlaces": 60,
-            "reservations": {}
-        },
-        {
-            "name": "International Invitational",
-            "date": "2025-10-30 18:00:00",
-            "numberOfPlaces": 70,
-            "numberofPlaces": 70,
-            "reservations": {}
-        },
-        {
-            "name": "Pro League",
-            "date": "2026-05-10 14:30:00",
-            "numberOfPlaces": 55,
-            "numberofPlaces": 55,
-            "reservations": {}
-        },
-        {
-            "name": "Elite Series",
-            "date": "2026-09-05 09:30:00",
-            "numberOfPlaces": 65,
-            "numberofPlaces": 65,
-            "reservations": {}
         }
     ]
 }

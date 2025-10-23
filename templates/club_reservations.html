@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réservations du club</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #f8fafc; font-family: 'Montserrat', Arial, sans-serif; }
+        .reservations-container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 16px; box-shadow: 0 2px 12px #6366f133; padding: 32px; }
+        h2 { color: #6366f1; text-align: center; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+        th, td { padding: 12px 8px; text-align: center; }
+        th { background: #e0e7ff; color: #4338ca; font-weight: 600; }
+        td { background: #f8fafc; color: #374151; }
+        tr:nth-child(even) td { background: #e0e7ff22; }
+        .no-res { text-align: center; color: #ef4444; font-weight: 600; margin-top: 24px; }
+        .back-link { display: block; margin: 24px auto 0 auto; text-align: center; color: #6366f1; font-weight: 600; text-decoration: none; }
+        .back-link:hover { color: #4338ca; }
+    </style>
+</head>
+<body>
+    <div class="reservations-container">
+        <h2>Réservations pour {{ club['name'] }}</h2>
+        {% if reservations and reservations|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Compétition</th>
+                    <th>Date</th>
+                    <th>Places réservées</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in reservations %}
+                <tr>
+                    <td>{{ res['competition'] }}</td>
+                    <td>{{ res['date'] }}</td>
+                    <td>{{ res['places'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="no-res">Aucune réservation pour ce club.</div>
+        {% endif %}
+        <a class="back-link" href="{{ url_for('welcome') }}">Retour à l'accueil</a>
+    </div>
+</body>
+</html>
